@@ -1,8 +1,105 @@
 ﻿<Page x:Class="IChingApp.Views.OraclePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      Background="#1a1a2e">
-    <Grid>
-        <TextBlock Text="Оракул" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24"/>
-    </Grid>
+      xmlns:vm="clr-namespace:IChingApp.ViewModels"
+      Background="#1a1a2e"
+      Title="Оракул">
+
+    <Page.DataContext>
+        <vm:OracleViewModel/>
+    </Page.DataContext>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="40,30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Зверніться до Оракула"
+                       Style="{StaticResource TitleStyle}"
+                       Margin="0,0,0,8"/>
+
+            <TextBlock Grid.Row="1"
+                       Text="Сформулюйте своє запитання і вкиньте монети — гексаграма вкаже шлях."
+                       Style="{StaticResource BodyStyle}"
+                       Foreground="{StaticResource SubtextBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,30"/>
+
+            <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                <TextBlock Text="Ваше запитання:" Foreground="{StaticResource SubtextBrush}"
+                           FontSize="12" Margin="0,0,0,6"/>
+                <TextBox Style="{StaticResource InputStyle}"
+                         Text="{Binding Question, UpdateSourceTrigger=PropertyChanged}"
+                         Height="70"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"/>
+                <TextBlock Text="{Binding ValidationMessage}"
+                           Foreground="#e74c3c"
+                           FontSize="12"
+                           Margin="0,6,0,0"
+                           Visibility="{Binding ValidationMessage, Converter={StaticResource StringToVisibility}}"/>
+            </StackPanel>
+
+            <Button Grid.Row="3"
+                    Content="☯  Кинути монети"
+                    Style="{StaticResource MainButtonStyle}"
+                    Command="{Binding AskCommand}"
+                    HorizontalAlignment="Center"
+                    Margin="0,10,0,30"/>
+
+            <Border Grid.Row="4"
+                    Background="#16213e"
+                    CornerRadius="8"
+                    Padding="30"
+                    Visibility="{Binding HasResult, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding HexagramLines}"
+                                   FontFamily="Courier New"
+                                   FontSize="16"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   TextAlignment="Center"
+                                   LineHeight="24"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                        <TextBlock Text="{Binding HexagramNumber}"
+                                   Foreground="{StaticResource SubtextBrush}"
+                                   FontSize="12"
+                                   Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding HexagramChinese}"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   FontSize="20"
+                                   FontFamily="Segoe UI Light"
+                                   Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding HexagramName}"
+                                   Foreground="{StaticResource TextBrush}"
+                                   FontSize="26"
+                                   FontFamily="Segoe UI Light"
+                                   Margin="0,0,0,16"/>
+                        <TextBlock Text="{Binding HexagramDescription}"
+                                   Style="{StaticResource BodyStyle}"
+                                   Margin="0,0,0,12"/>
+                        <Border Background="#0d0d1a" CornerRadius="4" Padding="14,10" Margin="0,0,0,0">
+                            <TextBlock Text="{Binding HexagramJudgment}"
+                                       Style="{StaticResource BodyStyle}"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       FontStyle="Italic"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
 </Page>
