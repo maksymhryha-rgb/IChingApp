@@ -1,0 +1,33 @@
+﻿<Window x:Class="IChingApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="І Цзін — Книга Змін"
+        Height="600" Width="900"
+        MinHeight="500" MinWidth="750"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource SecondaryBrush}">
+            <StackPanel>
+                <TextBlock Text="☯" FontSize="40" Foreground="{StaticResource AccentBrush}"
+                           HorizontalAlignment="Center" Margin="0,30,0,5"/>
+                <TextBlock Text="І Цзін" FontSize="18" Foreground="{StaticResource AccentBrush}"
+                           FontFamily="Segoe UI Light" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+                <Button x:Name="BtnOracle" Content="🔮  Оракул" Style="{StaticResource NavButtonStyle}"
+                        Click="BtnOracle_Click"/>
+                <Button x:Name="BtnHistory" Content="📜  Історія" Style="{StaticResource NavButtonStyle}"
+                        Click="BtnHistory_Click"/>
+                <Button x:Name="BtnAbout" Content="ℹ️  Про програму" Style="{StaticResource NavButtonStyle}"
+                        Click="BtnAbout_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Frame x:Name="MainFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
