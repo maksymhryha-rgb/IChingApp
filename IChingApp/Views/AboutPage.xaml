@@ -1,8 +1,62 @@
-﻿<Page x:Class="IChingApp.Views.OraclePage"
+﻿<Page x:Class="IChingApp.Views.AboutPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      Background="#1a1a2e">
-    <Grid>
-        <TextBlock Text="Оракул" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24"/>
+      xmlns:vm="clr-namespace:IChingApp.ViewModels"
+      Background="#1a1a2e"
+      Title="Про програму">
+
+    <Page.DataContext>
+        <vm:AboutViewModel/>
+    </Page.DataContext>
+
+    <Page.Triggers>
+        <EventTrigger RoutedEvent="Page.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="ContentRoot"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.5"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Page.Triggers>
+
+    <Grid x:Name="ContentRoot" Opacity="0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="60,40" MaxWidth="600" HorizontalAlignment="Center">
+
+                <TextBlock Text="☯" FontSize="60" Foreground="{StaticResource AccentBrush}"
+                           HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                <TextBlock Text="{Binding AppName}" Style="{StaticResource TitleStyle}" Margin="0,0,0,6"/>
+                <TextBlock Text="{Binding Version}" Foreground="{StaticResource SubtextBrush}"
+                           FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+                <Border Background="#16213e" CornerRadius="8" Padding="24" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Про програму" Foreground="{StaticResource AccentBrush}"
+                                   FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding Description}" Style="{StaticResource BodyStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#16213e" CornerRadius="8" Padding="24" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Як користуватися" Foreground="{StaticResource AccentBrush}"
+                                   FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding HowToUse}" Style="{StaticResource BodyStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#16213e" CornerRadius="8" Padding="24">
+                    <StackPanel>
+                        <TextBlock Text="Технічна інформація" Foreground="{StaticResource AccentBrush}"
+                                   FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding TechInfo}" Style="{StaticResource BodyStyle}"
+                                   FontFamily="Consolas"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

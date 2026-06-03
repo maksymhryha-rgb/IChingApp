@@ -150,7 +150,7 @@ namespace IChingApp.ViewModels
             ValidationMessage = string.Empty;
         }
 
-        private Hexagram FindHexagramByLines(string lines)
+        private Hexagram? FindHexagramByLines(string lines)
         {
             foreach (var h in _hexagrams)
             {

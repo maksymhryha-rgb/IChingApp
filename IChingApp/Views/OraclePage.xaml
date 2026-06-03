@@ -9,97 +9,111 @@
         <vm:OracleViewModel/>
     </Page.DataContext>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid Margin="40,30">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+    <Page.Triggers>
+        <EventTrigger RoutedEvent="Page.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="ContentRoot"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.5"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Page.Triggers>
 
-            <TextBlock Grid.Row="0" Text="Зверніться до Оракула"
-                       Style="{StaticResource TitleStyle}"
-                       Margin="0,0,0,8"/>
+    <Grid x:Name="ContentRoot" Opacity="0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="40,30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="1"
-                       Text="Сформулюйте своє запитання і вкиньте монети — гексаграма вкаже шлях."
-                       Style="{StaticResource BodyStyle}"
-                       Foreground="{StaticResource SubtextBrush}"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,30"/>
+                <TextBlock Grid.Row="0" Text="Зверніться до Оракула"
+                           Style="{StaticResource TitleStyle}"
+                           Margin="0,0,0,8"/>
 
-            <StackPanel Grid.Row="2" Margin="0,0,0,10">
-                <TextBlock Text="Ваше запитання:" Foreground="{StaticResource SubtextBrush}"
-                           FontSize="12" Margin="0,0,0,6"/>
-                <TextBox Style="{StaticResource InputStyle}"
-                         Text="{Binding Question, UpdateSourceTrigger=PropertyChanged}"
-                         Height="70"
-                         TextWrapping="Wrap"
-                         AcceptsReturn="True"
-                         VerticalScrollBarVisibility="Auto"/>
-                <TextBlock Text="{Binding ValidationMessage}"
-                           Foreground="#e74c3c"
-                           FontSize="12"
-                           Margin="0,6,0,0"
-                           Visibility="{Binding ValidationMessage, Converter={StaticResource StringToVisibility}}"/>
-            </StackPanel>
+                <TextBlock Grid.Row="1"
+                           Text="Сформулюйте своє запитання і вкиньте монети — гексаграма вкаже шлях."
+                           Style="{StaticResource BodyStyle}"
+                           Foreground="{StaticResource SubtextBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,30"/>
 
-            <Button Grid.Row="3"
-                    Content="☯  Кинути монети"
-                    Style="{StaticResource MainButtonStyle}"
-                    Command="{Binding AskCommand}"
-                    HorizontalAlignment="Center"
-                    Margin="0,10,0,30"/>
+                <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                    <TextBlock Text="Ваше запитання:" Foreground="{StaticResource SubtextBrush}"
+                               FontSize="12" Margin="0,0,0,6"/>
+                    <TextBox Style="{StaticResource InputStyle}"
+                             Text="{Binding Question, UpdateSourceTrigger=PropertyChanged}"
+                             Height="70"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+                    <TextBlock Text="{Binding ValidationMessage}"
+                               Foreground="#e74c3c"
+                               FontSize="12"
+                               Margin="0,6,0,0"
+                               Visibility="{Binding ValidationMessage, Converter={StaticResource StringToVisibility}}"/>
+                </StackPanel>
 
-            <Border Grid.Row="4"
-                    Background="#16213e"
-                    CornerRadius="8"
-                    Padding="30"
-                    Visibility="{Binding HasResult, Converter={StaticResource BoolToVisibility}}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="120"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                <Button Grid.Row="3"
+                        Content="☯  Кинути монети"
+                        Style="{StaticResource MainButtonStyle}"
+                        Command="{Binding AskCommand}"
+                        HorizontalAlignment="Center"
+                        Margin="0,10,0,30"/>
 
-                    <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding HexagramLines}"
-                                   FontFamily="Courier New"
-                                   FontSize="16"
-                                   Foreground="{StaticResource AccentBrush}"
-                                   TextAlignment="Center"
-                                   LineHeight="24"/>
-                    </StackPanel>
+                <Border Grid.Row="4"
+                        Background="#16213e"
+                        CornerRadius="8"
+                        Padding="30"
+                        Visibility="{Binding HasResult, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="1" Margin="20,0,0,0">
-                        <TextBlock Text="{Binding HexagramNumber}"
-                                   Foreground="{StaticResource SubtextBrush}"
-                                   FontSize="12"
-                                   Margin="0,0,0,4"/>
-                        <TextBlock Text="{Binding HexagramChinese}"
-                                   Foreground="{StaticResource AccentBrush}"
-                                   FontSize="20"
-                                   FontFamily="Segoe UI Light"
-                                   Margin="0,0,0,4"/>
-                        <TextBlock Text="{Binding HexagramName}"
-                                   Foreground="{StaticResource TextBrush}"
-                                   FontSize="26"
-                                   FontFamily="Segoe UI Light"
-                                   Margin="0,0,0,16"/>
-                        <TextBlock Text="{Binding HexagramDescription}"
-                                   Style="{StaticResource BodyStyle}"
-                                   Margin="0,0,0,12"/>
-                        <Border Background="#0d0d1a" CornerRadius="4" Padding="14,10" Margin="0,0,0,0">
-                            <TextBlock Text="{Binding HexagramJudgment}"
-                                       Style="{StaticResource BodyStyle}"
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding HexagramLines}"
+                                       FontFamily="Courier New"
+                                       FontSize="16"
                                        Foreground="{StaticResource AccentBrush}"
-                                       FontStyle="Italic"/>
-                        </Border>
-                    </StackPanel>
-                </Grid>
-            </Border>
-        </Grid>
-    </ScrollViewer>
+                                       TextAlignment="Center"
+                                       LineHeight="24"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                            <TextBlock Text="{Binding HexagramNumber}"
+                                       Foreground="{StaticResource SubtextBrush}"
+                                       FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="{Binding HexagramChinese}"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       FontSize="20"
+                                       FontFamily="Segoe UI Light"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="{Binding HexagramName}"
+                                       Foreground="{StaticResource TextBrush}"
+                                       FontSize="26"
+                                       FontFamily="Segoe UI Light"
+                                       Margin="0,0,0,16"/>
+                            <TextBlock Text="{Binding HexagramDescription}"
+                                       Style="{StaticResource BodyStyle}"
+                                       Margin="0,0,0,12"/>
+                            <Border Background="#0d0d1a" CornerRadius="4" Padding="14,10" Margin="0,0,0,0">
+                                <TextBlock Text="{Binding HexagramJudgment}"
+                                           Style="{StaticResource BodyStyle}"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           FontStyle="Italic"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
 </Page>

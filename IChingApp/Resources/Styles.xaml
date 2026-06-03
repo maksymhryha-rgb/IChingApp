@@ -1,9 +1,10 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:converters="clr-namespace:IChingApp.Converters">
+                    xmlns:local="clr-namespace:IChingApp.Resources">
 
     <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
-    <converters:StringToVisibilityConverter x:Key="StringToVisibility"/>
+    <local:StringToVisibilityConverter x:Key="StringToVisibility"/>
+    <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility"/>
 
     <Color x:Key="PrimaryColor">#1a1a2e</Color>
     <Color x:Key="SecondaryColor">#16213e</Color>
